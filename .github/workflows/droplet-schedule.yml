@@ -3,11 +3,9 @@ name: DigitalOcean Ubuntu Droplet Scheduler
 
 on:
   schedule:
-    # Stop at 4:02 PM Eastern, Monday-Friday
     - cron: '5 17 * * 1-5'
       timezone: 'America/New_York'
 
-    # Start at 4:05 PM Eastern, Monday-Friday
     - cron: '10 17 * * 1-5'
       timezone: 'America/New_York'
 
