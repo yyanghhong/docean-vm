@@ -46,6 +46,7 @@ jobs:
           import json
           import urllib.request
           import urllib.error
+          import time
 
           token = os.environ["DO_TOKEN"]
           droplet_id = os.environ["DROPLET_ID"]
@@ -73,6 +74,23 @@ jobs:
               )
               with urllib.request.urlopen(req, timeout=30) as response:
                   return json.loads(response.read())
+                  
+          def wait_until_off(timeout=120):
+                deadline = time.time() + timeout
+
+                while time.time() < deadline:
+                    result = api_call(base)
+                    status = result["droplet"]["status"]
+
+                    print(f"Current Droplet status: {status}")
+
+                    if status == "off":
+                        return True
+
+                    time.sleep(10)
+
+                return False
+
 
           try:
               result = api_call(base)
@@ -101,12 +119,51 @@ jobs:
                       raise SystemExit(0)
                   if status != "active":
                       raise SystemExit(f"Unexpected Droplet status: {status}")
+                      
+              
+              if action == "shutdown":
+                print("Attempting graceful shutdown...")
 
-              result = api_call(
-                  base + "/actions",
-                  method="POST",
-                  payload={"type": action}
-              )
+                result = api_call(
+                    base + "/actions",
+                    method="POST",
+                    payload={"type": "shutdown"}
+                )
+
+                print("Graceful shutdown submitted.")
+                print(f"Action ID: {result.get('action', {}).get('id')}")
+
+                if wait_until_off(timeout=120):
+                    print("SUCCESS: Droplet is OFF.")
+                else:
+                    print("Graceful shutdown timed out.")
+                    print("Attempting FORCE POWER OFF...")
+
+                    result = api_call(
+                        base + "/actions",
+                        method="POST",
+                        payload={"type": "power_off"}
+                    )
+
+                    print("Force power-off submitted.")
+
+                    if wait_until_off(timeout=120):
+                        print("SUCCESS: Droplet is now OFF.")
+                    else:
+                        raise RuntimeError(
+                            "ERROR: Droplet did not reach OFF status."
+                        )
+
+              elif action == "power_on":
+                print("Starting Droplet...")
+
+                result = api_call(
+                    base + "/actions",
+                    method="POST",
+                    payload={"type": "power_on"}
+                )
+
+                print("Power-on submitted.")
 
               action_info = result.get("action", {})
               print("DigitalOcean action successfully submitted.")
