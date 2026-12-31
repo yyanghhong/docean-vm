@@ -4,11 +4,11 @@ name: DigitalOcean Ubuntu Droplet Scheduler
 on:
   schedule:
     # Start at 4:00 PM Eastern, Monday-Friday
-    - cron: '0 16 * * 1-5'
+    - cron: '40 15 * * 1-5'
       timezone: 'America/New_York'
 
     # Stop at 7:00 PM Eastern, Monday-Friday
-    - cron: '0 19 * * 1-5'
+    - cron: '45 15 * * 1-5'
       timezone: 'America/New_York'
 
   # Allow manual start/stop from GitHub Actions
@@ -52,10 +52,36 @@ jobs:
           droplet_id = os.environ["DROPLET_ID"]
           manual = os.environ.get("MANUAL_ACTION", "")
           cron = os.environ.get("SCHEDULE_CRON", "")
+      - name: Test DigitalOcean authentication
+        env:
+          DO_TOKEN: ${{ secrets.DO_TOKEN }}
+        run: |
+          if [ -z "$DO_TOKEN" ]; then
+            echo "ERROR: DO_TOKEN is empty"
+            exit 1
+          fi
 
-          if manual == "start" or cron == "0 16 * * 1-5":
+          echo "Token is loaded."
+          echo "Token length: ${#DO_TOKEN}"
+
+          HTTP_CODE=$(curl -sS -o /tmp/do-response.json \
+            -w "%{http_code}" \
+            -H "Authorization: Bearer $DO_TOKEN" \
+            -H "Content-Type: application/json" \
+            https://api.digitalocean.com/v2/account)
+
+          echo "DigitalOcean API HTTP status: $HTTP_CODE"
+          cat /tmp/do-response.json
+
+          if [ "$HTTP_CODE" != "200" ]; then
+            exit 1
+          fi
+
+          echo "DigitalOcean authentication successful."
+          
+          if manual == "start" or cron == "45 15 * * 1-5":
               action = "power_on"
-          elif manual == "stop" or cron == "0 15 * * 1-5":
+          elif manual == "stop" or cron == "40 15 * * 1-5":
               action = "shutdown"
           else:
               raise SystemExit("Unknown schedule or manual action.")
