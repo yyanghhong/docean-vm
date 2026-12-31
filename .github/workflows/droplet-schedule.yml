@@ -26,7 +26,7 @@ concurrency:
 jobs:
   manage-droplet:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
 
     steps:
       - name: Start or stop DigitalOcean Droplet
@@ -190,7 +190,7 @@ jobs:
                         )
 
                     # Force power off
-                    force_ok = submit_and_wait("power_off", 180)
+                    force_ok = submit_and_wait("power_off", 280)
 
                     if not force_ok:
                         raise RuntimeError("DigitalOcean power_off action failed.")
