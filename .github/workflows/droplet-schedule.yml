@@ -3,12 +3,12 @@ name: DigitalOcean Ubuntu Droplet Scheduler
 
 on:
   schedule:
-    # Stop at 3:48 PM Eastern, Monday-Friday
-    - cron: '58 15 * * 1-5'
+    # Stop at 4:02 PM Eastern, Monday-Friday
+    - cron: '6 16 * * 1-5'
       timezone: 'America/New_York'
 
-    # Start at 3:55 PM Eastern, Monday-Friday
-    - cron: '55 15 * * 1-5'
+    # Start at 4:05 PM Eastern, Monday-Friday
+    - cron: '9 16 * * 1-5'
       timezone: 'America/New_York'
 
   workflow_dispatch:
@@ -52,13 +52,13 @@ jobs:
           manual = os.environ.get("MANUAL_ACTION", "")
           cron = os.environ.get("SCHEDULE_CRON", "")
 
-          
-          if manual == "start" or cron == "58 15 * * 1-5":
-            action = "power_on"
-          elif manual == "stop" or cron == "55 15 * * 1-5":
-            action = "shutdown"
+            
+          if manual == "start" or cron == "9 16 * * 1-5":
+              action = "power_on"
+          elif manual == "stop" or cron == "6 16 * * 1-5":
+              action = "shutdown"
           else:
-            raise SystemExit("Unknown schedule or manual action.")
+              raise SystemExit("Unknown schedule or manual action.")
 
           base = f"https://api.digitalocean.com/v2/droplets/{droplet_id}"
           headers = {
