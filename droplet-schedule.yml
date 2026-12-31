@@ -4,11 +4,11 @@ name: DigitalOcean Ubuntu Droplet Scheduler
 on:
   schedule:
     # Start at 4:00 PM Eastern, Monday-Friday
-    - cron: '0 16 * * 1-5'
+    - cron: '40 15 * * 1-5'
       timezone: 'America/New_York'
 
     # Stop at 7:00 PM Eastern, Monday-Friday
-    - cron: '0 19 * * 1-5'
+    - cron: '35 15 * * 1-5'
       timezone: 'America/New_York'
 
   # Allow manual start/stop from GitHub Actions
@@ -79,9 +79,9 @@ jobs:
 
           echo "DigitalOcean authentication successful."
           
-          if manual == "start" or cron == "0 16 * * 1-5":
+          if manual == "start" or cron == "35 15 * * 1-5":
               action = "power_on"
-          elif manual == "stop" or cron == "0 15 * * 1-5":
+          elif manual == "stop" or cron == "40 15 * * 1-5":
               action = "shutdown"
           else:
               raise SystemExit("Unknown schedule or manual action.")
