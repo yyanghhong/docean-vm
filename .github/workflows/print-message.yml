@@ -14,9 +14,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Print message
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$(TZ=America/New_York date +%H:%M)" = "17:42" ]; then
-            echo "Hello! It is 5:40 PM Eastern Time."
+        run: |          
+          echo "start."
+          ET_TIME="$(TZ=America/New_York date +%H%M)"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || { [ "$ET_TIME" -ge 1742 ] && [ "$ET_TIME" -le 1759 ]; }; then
+            
+            echo "run."
           else
             echo "Not 5:40 PM Eastern yet (currently $(TZ=America/New_York date '+%H:%M %Z')); skipping."
           fi
