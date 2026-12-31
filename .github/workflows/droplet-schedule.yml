@@ -3,8 +3,8 @@ name: DigitalOcean Ubuntu Droplet Scheduler
 
 on:
   schedule:
-    - cron: '12 22 * * 1-5'
-    - cron: '17 22 * * 1-5'
+    - cron: '35 22 * * 1-5'
+    - cron: '37 22 * * 1-5'
 
   workflow_dispatch:
     inputs:
@@ -49,9 +49,9 @@ jobs:
           cron = os.environ.get("SCHEDULE_CRON", "")
 
             
-          if manual == "start" or cron == "12 22 * * 1-5":
+          if manual == "start" or cron == "35 22 * * 1-5":
               action = "power_on"
-          elif manual == "stop" or cron == "17 22 * * 1-5":
+          elif manual == "stop" or cron == "37 22 * * 1-5":
               action = "shutdown"
           else:
               raise SystemExit("Unknown schedule or manual action.")
