@@ -55,7 +55,7 @@ jobs:
 
           if manual == "start" or cron == "0 16 * * 1-5":
               action = "power_on"
-          elif manual == "stop" or cron == "0 19 * * 1-5":
+          elif manual == "stop" or cron == "0 15 * * 1-5":
               action = "shutdown"
           else:
               raise SystemExit("Unknown schedule or manual action.")
