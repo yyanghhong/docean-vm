@@ -4,11 +4,11 @@ name: DigitalOcean Ubuntu Droplet Scheduler
 on:
   schedule:
     # Stop at 4:02 PM Eastern, Monday-Friday
-    - cron: '50 16 * * 1-5'
+    - cron: '5 17 * * 1-5'
       timezone: 'America/New_York'
 
     # Start at 4:05 PM Eastern, Monday-Friday
-    - cron: '55 16 * * 1-5'
+    - cron: '10 17 * * 1-5'
       timezone: 'America/New_York'
 
   workflow_dispatch:
@@ -54,9 +54,9 @@ jobs:
           cron = os.environ.get("SCHEDULE_CRON", "")
 
             
-          if manual == "start" or cron == "50 16 * * 1-5":
+          if manual == "start" or cron == "5 17 * * 1-5":
               action = "power_on"
-          elif manual == "stop" or cron == "55 16 * * 1-5":
+          elif manual == "stop" or cron == "10 17 * * 1-5":
               action = "shutdown"
           else:
               raise SystemExit("Unknown schedule or manual action.")
@@ -177,7 +177,7 @@ jobs:
               if action == "shutdown":
 
                 # First attempt graceful shutdown
-                graceful_ok = submit_and_wait("shutdown", 180)
+                graceful_ok = submit_and_wait("shutdown", 60)
 
                 if wait_for_droplet_off(60):
                     print("SUCCESS: Droplet is OFF.")
@@ -195,7 +195,7 @@ jobs:
                         )
 
                     # Force power off
-                    force_ok = submit_and_wait("power_off", 180)
+                    force_ok = submit_and_wait("power_off", 120)
 
                     if not force_ok:
                         raise RuntimeError("DigitalOcean power_off action failed.")
