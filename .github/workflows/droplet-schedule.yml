@@ -4,7 +4,6 @@ name: DigitalOcean Ubuntu Droplet Scheduler
 on:
   schedule:
     - cron: '5 22 * * 1-5'
-
     - cron: '10 22 * * 1-5'
 
   workflow_dispatch:
