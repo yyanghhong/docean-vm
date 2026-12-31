@@ -4,11 +4,11 @@ name: DigitalOcean Ubuntu Droplet Scheduler
 on:
   schedule:
     # Stop at 4:02 PM Eastern, Monday-Friday
-    - cron: '11 16 * * 1-5'
+    - cron: '50 16 * * 1-5'
       timezone: 'America/New_York'
 
     # Start at 4:05 PM Eastern, Monday-Friday
-    - cron: '15 16 * * 1-5'
+    - cron: '55 16 * * 1-5'
       timezone: 'America/New_York'
 
   workflow_dispatch:
@@ -54,9 +54,9 @@ jobs:
           cron = os.environ.get("SCHEDULE_CRON", "")
 
             
-          if manual == "start" or cron == "15 16 * * 1-5":
+          if manual == "start" or cron == "50 16 * * 1-5":
               action = "power_on"
-          elif manual == "stop" or cron == "11 16 * * 1-5":
+          elif manual == "stop" or cron == "55 16 * * 1-5":
               action = "shutdown"
           else:
               raise SystemExit("Unknown schedule or manual action.")
