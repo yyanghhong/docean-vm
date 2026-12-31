@@ -5,8 +5,8 @@ on:
     # GitHub cron is UTC. Run at both possible UTC times for
     # 5:40 PM Eastern (22:40 UTC in EST, 21:40 UTC in EDT),
     # then let the step below print only at 17:40 America/New_York.
-    - cron: "49 21 * * *"
-    - cron: "49 22 * * *"
+    - cron: "10 22 * * *"
+    - cron: "10 23 * * *"
   workflow_dispatch:
 
 jobs:
@@ -17,7 +17,7 @@ jobs:
         run: |          
           echo "start."
           ET_TIME="$(TZ=America/New_York date +%H%M)"
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || { [ "$ET_TIME" -ge 1742 ] && [ "$ET_TIME" -le 1759 ]; }; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || { [ "$ET_TIME" -ge 1805 ] && [ "$ET_TIME" -le 1859 ]; }; then
             
             echo "run."
           else
