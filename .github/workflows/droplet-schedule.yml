@@ -190,7 +190,7 @@ jobs:
                         )
 
                     # Force power off
-                    force_ok = submit_and_wait("power_off", 480)
+                    force_ok = submit_and_wait("power_off", 580)
 
                     if not force_ok:
                         raise RuntimeError("DigitalOcean power_off action failed.")
